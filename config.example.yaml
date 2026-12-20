@@ -1,0 +1,28 @@
+# Muse Radar 配置模板 — 复制为 config.yaml 后修改
+timezone: Asia/Tokyo
+language: zh            # 汇报语言
+schedule:
+  research_daily: "08:00"   # 每日调研时间（本地时区）；低成本可改隔日
+  review_weekly: "Sun 20:00"
+budget:                     # token 预算闸门：触顶即停并报告
+  daily_searches: 8         # 每日搜索组数上限
+  daily_open_posts: 10      # 每日打开原帖核实上限
+  daily_cards: 5            # 每日建卡上限
+  min_score_card: 60        # 低于此分不建卡
+  priority_score: 80        # 80+ 优先推送
+keywords:                   # 多语言关键词包，按你的目标增删（自定义 ≤5 个优先词）
+  zh: ["Muse 技能", "Muse 自动化", "Muse 定时任务", "Muse 新功能", "Muse 提示词"]
+  en: ["Muse skills", "Muse automation", "Muse cron", "Muse tips", "Muse workflow"]
+  ja: ["Muse スキル", "Muse 自動化", "Muse 新機能"]
+  custom: []                # 例：["Muse 视频生成", "Muse 游戏开发"]
+safety:
+  require_confirm_paid: true        # 付费类二次确认
+  require_confirm_permission: true  # 新权限类二次确认
+  never_credentials: true           # 凭据类永不自动执行
+  stop_on_rate_limit: true          # 来源限流当天停用该渠道
+scoring_weights:            # 五维权重（合计100），复盘校准后留痕修改
+  goal_fit: 30
+  time_saved: 20
+  quality: 20
+  ease: 15
+  frequency: 15
